@@ -4,6 +4,7 @@
 * [Architecture](https://github.com/numenta/htm.java/wiki/Architecture)
 * [NAPI Quick Start Guide](https://github.com/numenta/htm.java/wiki/NAPI-Quick-Start-Guide)
 * [NAPI In Depth](https://github.com/numenta/htm.java/wiki/NAPI-In-Depth-Component-Overview)
+* [Saving Your Network: PersistenceAPI Serialization](https://github.com/numenta/htm.java/wiki/Saving-Your-Network:-The-Persistence-API)
 * [Roadmap](https://github.com/numenta/htm.java/wiki/Roadmap)
 * [Browse Java Docs](http://numenta.org/docs/htm.java)
 * [Build Instructions](https://github.com/numenta/htm.java/wiki/Build-Instructions)
