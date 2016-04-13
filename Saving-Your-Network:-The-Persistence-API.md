@@ -1,25 +1,29 @@
 ## The [PersistenceAPI]() Explained
 
-#### Introduction
+### Introduction
 In this tutorial you will learn how to:
-* Save and Load your HTM.java Networks, or...
-* Write and Read other HTM.java object separately, or...
-* Convert (serialize) them to an intermittent data structure (byte array), or...
-* CheckPoint them (quick snapshot while running) or... 
-* Write/read them from an IOStream. (using the lower level api: SerializerCore.java)
+* Save and load your HTM.java Networks
+* Write and read other HTM.java objects separately
+* Convert (serialize) them to an intermittent data structure (byte array)
+* CheckPoint them (quick snapshot while running)
+* Write / read them from an IOStream (using the lower level api: SerializerCore.java)
 
-The PersistenceAPI describes a set of methods you can use to read and write your HTM.java Networks to/from a file or IOStream. This code is specialized to handle the saving and loading of HTM.java Network API objects (such as, well yes... Networks... and Regions, Layers, Connections, Parameters etc.). Almost all HTM.java objects are [Persistable]() (subclass of Serializable which offers pre and post operations to ease setup).
+The PersistenceAPI describes a set of methods you can use to read and write your HTM.java Networks to and from a file or IOStream. This code is specialized to handle the saving and loading of HTM.java Network API objects (Networks, Regions, Layers, Connections, Parameters, etc). Almost all HTM.java objects are [Persistable]() (subclass of Serializable, which offers pre and post operations for easy setup).
 
 ***
-#### So... what is it? ...and how do I use it? 
 
-**1. Store and Load**
+### Usage
+
+#### Store and Load
 
 The PersistenceAPI is an object you get back from a static factory method on Persistence like this:
+
 ```Java
 PersistenceAPI api = Persistence.get();
 ```
+
 or
+
 ```Java
 SerialConfig config = new SerialConfig(); // See constructors & class for defaults to change. More on this below
 PersistenceAPI api = Persistence.get(config);
@@ -41,11 +45,8 @@ Network network = api.load("myFileName"); // Could be, "/path/to/myFileName" als
 **Note:** Please keep in mind that calling **"store()"** will shutdown and halt your network, and is for when you intend to stop working.
 
 ***
-#### Storing and loading is fine, but what if I want to save my Network while its running - even periodically?
 
-Well, too bad you can't do that. JUST KIDDING...
-
-**2. CheckPointing** 
+### Checkpoints
 
 Your Network can be saved as often as you like. To CheckPoint your Network, simply call checkPointer() to receive a CheckPointOp which is an object you can subscribe to (an rx.Observable) as many times as you like. Each time you subscribe, it triggers a check point operation and notifies you (via the Observer you subscribe with), when the operation is complete. In the notification you'll receive a byte array containing the serialized Network, which you can use or discard as you see fit (because the Network is also saved to disk).
 
@@ -63,7 +64,6 @@ operator.checkPoint(
         }
     });
 ```
-
 
 Longer running networks can save potentially large files - but don't worry, this can be managed also. Remember that [SerialConfig]() object we hinted at earlier? In it you can specify to only save one check point file at a time (as opposed to saving all of them, which is the default).
 
@@ -83,9 +83,10 @@ api.checkPointer(network).checkPoint(
 ```
 
 ***
-#### Custom Configuration
 
-**3. SerialConfig Usage**
+### Custom Configuration
+
+#### SerialConfig Usage
 
 Each PersistenceAPI object is given a default SerialConfig, which you can "override" by adding your own. The SerialConfig allows you to specify:
 
@@ -93,7 +94,7 @@ Each PersistenceAPI object is given a default SerialConfig, which you can "overr
 * The directory to which the Network file is saved (defaults to /yourhomedir/HTMNetwork)
 * File name of the check point file: Consists of 2 parts, the file name and the date.
 * The date format of the date portion of the check point file name.
-* setOneCheckPointOnly flag: Indicates to remove previous check point file automatically
+* `setOneCheckPointOnly` flag: Indicates to remove previous check point file automatically
 * [StandardOpenOption](https://docs.oracle.com/javase/8/docs/api/index.html?overview-summary.html)s for the regular Network save. Controls file handling... (default is fine, only use this if custom behavior desired)
 
 The SerialConfig contains settings for both the regular Network saving and CheckPointing as separate configurations. The Network configurations can be altered via the SerialConfig constructor. The CheckPoint settings can be modified via setters and getters on the SerialConfig object. The constructor arguments **only refer to the regular Network saving**, and not the check point file name anything else.
@@ -105,13 +106,17 @@ The SerialConfig contains settings for both the regular Network saving and Check
 ...which you can change to any thing you like. The date portion of the default format is separated by an underscore from the name portion, and includes year-month-date_Hours-Mins-Seconds.Milliseconds.
 
 These settings can be changed by calling the two methods:
+
 ```Java
 config.setCheckPointFileName("Network_Checkpoint_");
 config.setCheckPointTimeFormatString("YYYY-MM-dd_HH-mm-ss.SSS");
 ```
 
 ***
-#### Generic PersistenceAPI Methods: Reading / Writing other HTM.java Persistables
+
+### Generic PersistenceAPI Methods
+
+> Reading / Writing other HTM.java Persistables
 
 Should the need ever arise, such as use with a distribution framework such as Flink, Akka, or Spark and you want to send around Inference objects, the PersistenceAPI offers generic methods to read and write HTM.java objects. These are:
 
@@ -123,8 +128,7 @@ Should the need ever arise, such as use with a distribution framework such as Fl
 
 Usage of these methods is the same as the Network store() and load() methods above.
 
-***
-#### Writing and Reading to/from IOStreams
+### Writing and Reading to/from IOStreams
 
 The SerializerCore object may be obtained from the PersistenceAPI and from it, you can use HTMObjectOutputs and HTMObjectInputs to read and write HTM.java Persistables to your given stream. For example:
 
@@ -153,10 +157,4 @@ try {
     throw e;
 }
 ```
-
-
-
-
-
-
 
