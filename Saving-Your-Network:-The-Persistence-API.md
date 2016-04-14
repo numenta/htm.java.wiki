@@ -137,24 +137,27 @@ The SerializerCore object may be obtained from the PersistenceAPI and from it, y
 
 Inference inf = ...
 OutputStream output = new FileOutputStream(new File("myfile"));
-HTMObjectOutput writer = serializer.getObjectOutput(output);
+HTMObjectOutput writer = Persistence.get().serializer().getObjectOutput(output);
 try {
     writer.writeObject(inf, inf.getClass());
     writer.flush();
 } catch(IOException e) {
     throw e;
+} finally {
+    writer.close();
 }
 
 // Read from your own stream
 
+InputStream input = new FileInputStream(new File("myfile"));
+HTMObjectInput reader = Persistence.get().serializer().getObjectInput(input);
 try {
     Class<?> aClass = ...  // Persistable subclass
-    InputStream input = new FileInputStream(new File("myfile"));
-    HTMObjectInput reader = serializer.getObjectInput(input);
     T t = (T) reader.readObject(aClass); // Where T is the Persistable subclass type (HTM.java object).
     return t;
 } catch(Exception e) {
     throw e;
+} finally {
+    reader.close();
 }
 ```
-
