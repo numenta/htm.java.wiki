@@ -86,7 +86,7 @@ api.checkPointer(network).checkPoint(
 
 ### Custom Configuration
 
-#### SerialConfig Usage
+#### [SerialConfig](https://github.com/numenta/htm.java/blob/master/src/main/java/org/numenta/nupic/serialize/SerialConfig.java) Usage
 
 Each PersistenceAPI object is given a default SerialConfig, which you can "override" by adding your own. The SerialConfig allows you to specify:
 
