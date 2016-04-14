@@ -48,7 +48,7 @@ Network network = api.load("myFileName"); // Could be, "/path/to/myFileName" als
 
 ### Checkpoints
 
-Your Network can be saved as often as you like. To CheckPoint your Network, simply call checkPointer() to receive a CheckPointOp which is an object you can subscribe to (an rx.Observable) as many times as you like. Each time you subscribe, it triggers a check point operation and notifies you (via the Observer you subscribe with), when the operation is complete. In the notification you'll receive a byte array containing the serialized Network, which you can use or discard as you see fit (because the Network is also saved to disk).
+Your Network can be saved as often as you like. To CheckPoint your Network, simply call checkPointer() to receive a [CheckPointOp](https://github.com/numenta/htm.java/blob/master/src/main/java/org/numenta/nupic/network/CheckPointOp.java) (check point operator) which is an object you can subscribe to (an [rx.Observable](http://reactivex.io/documentation/observable.html)) as many times as you like. Each time you subscribe, it triggers a check point operation and notifies you (via the Observer you subscribe with), when the operation is complete. In the notification you'll receive a byte array containing the serialized Network, which you can use or discard as you see fit (because the Network is also saved to disk).
 
 ```Java
 Network network = ...
