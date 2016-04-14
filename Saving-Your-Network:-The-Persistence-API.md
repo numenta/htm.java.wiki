@@ -8,7 +8,7 @@ In this tutorial you will learn how to:
 * CheckPoint them (quick snapshot while running)
 * Write / read them from an IOStream (using the lower level api: SerializerCore.java)
 
-The PersistenceAPI describes a set of methods you can use to read and write your HTM.java Networks to and from a file or IOStream. This code is specialized to handle the saving and loading of HTM.java Network API objects (Networks, Regions, Layers, Connections, Parameters, etc). Almost all HTM.java objects are [Persistable]() (subclass of Serializable, which offers pre and post operations for easy setup).
+The PersistenceAPI describes a set of methods you can use to read and write your HTM.java Networks to and from a file or IOStream. This code is specialized to handle the saving and loading of HTM.java Network API objects (Networks, Regions, Layers, Connections, Parameters, etc). Almost all HTM.java objects are [Persistable](https://github.com/numenta/htm.java/blob/master/src/main/java/org/numenta/nupic/network/Persistence.java) (subclass of Serializable, which offers pre and post operations for easy setup).
 
 ***
 
