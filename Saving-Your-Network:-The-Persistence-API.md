@@ -42,7 +42,7 @@ Network network = api.load(); // This is the simplest form. You can also specify
 Network network = api.load("myFileName"); // Could be, "/path/to/myFileName" also...
 ```
 
-**Note:** Please keep in mind that calling **"store()"** will shutdown and halt your network, and is for when you intend to stop working.
+**Note:** Please keep in mind that calling **"store()"** will shutdown and halt your network, and is for when you intend to stop working. Don't worry, you can always call "restart()" on it again, if needed.
 
 ***
 
