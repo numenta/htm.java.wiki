@@ -21,6 +21,7 @@ Sensor.create(URISensor::create, SensorParams.create(
                 Keys::uri, "", "http://www.metaware.us/nupic/rec-center-hourly.csv"))
 
 // --- Manual / Programmatic
+// NOTE: This must be done differently when using the PersistenceAPI - see below
 Publisher manual = Publisher.builder()
     .addHeader("timestamp,consumption")
     .addHeader("datetime,float")
@@ -40,6 +41,35 @@ manual.onNext("7/2/10 3:00,123.4");
 
 ```
 **For more info on programmatic manual entry see** [ObservableTest](https://github.com/numenta/htm.java/blob/master/src/test/java/org/numenta/nupic/network/sensor/ObservableSensorTest.java#L101)
+
+***
+#### ObservableSensor with PersistenceAPI
+With the introduction of the [**PersistenceAPI**](https://github.com/numenta/htm.java/wiki/Saving-Your-Network:-The-Persistence-API) the setup of **ObservableSensor**s has changed. The old way will still work if you don't use the **PersistenceAPI**, but if you are using it to save and load your networks (and why wouldn't you be?), you'll need to make use of a [**PublisherSupplier**](https://github.com/numenta/htm.java/blob/master/src/main/java/org/numenta/nupic/network/PublisherSupplier.java).
+
+Here's an example:
+``` Java
+//Create the PublisherSupplier - we'll need this to create our Sensor (instead of the Publisher)
+PublisherSupplier supplier = PublisherSupplier.builder()
+    .addHeader("timestamp,consumption")
+    .addHeader("datetime,float")
+    .addHeader("T,B") //see SensorFlags.java for more info
+    .build();
+
+//Get the Publisher from the PublisherSupplier - we'll use this to feed in data just as before
+Publisher manual = supplier.get();
+
+//Create the ObservableSensor; note the use of the PublisherSupplier instead of the Publisher
+Sensor.create(ObservableSensor::create, SensorParams.create(
+                Keys::obs, new Object[] {"", supplier}))
+
+// From there, for "manual" input call something like: 
+// (When the Sensor has been added to a Network, of course)
+
+manual.onNext("7/2/10 0:00,21.2");
+manual.onNext("7/2/10 1:00,34.0");
+manual.onNext("7/2/10 2:00,40.4");
+manual.onNext("7/2/10 3:00,123.4");
+```
 
 ***
 #### Method References...
