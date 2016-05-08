@@ -13,6 +13,5 @@
 * [Test Coverage Reports](https://coveralls.io/jobs/4164658)
 * [Cortical.io Demos] (https://github.com/numenta/htm.java-examples/tree/master/src/main/java/org/numenta/nupic/examples/cortical_io)
 * [Hot Gym Demo](https://github.com/numenta/htm.java-examples/tree/master/src/main/java/org/numenta/nupic/examples/napi/hotgym)
-* [What needs doing?](https://github.com/numenta/htm.java/wiki/Call-To-Arms)
 * [Performance Benchmarks with jmh - blog](http://numenta.org/blog/2015/02/10/htm-java-receives-benchmark-harness.html)
 * [BLOG: Join the "cogmission"](http://cogmission.ai)
