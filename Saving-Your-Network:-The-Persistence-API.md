@@ -10,6 +10,8 @@ In this tutorial you will learn how to:
 
 The PersistenceAPI describes a set of methods you can use to read and write your HTM.java Networks to and from a file or IOStream. This code is specialized to handle the saving and loading of HTM.java Network API objects (Networks, Regions, Layers, Connections, Parameters, etc). Almost all HTM.java objects are [Persistable](https://github.com/numenta/htm.java/blob/master/src/main/java/org/numenta/nupic/network/Persistence.java) (subclass of Serializable, which offers pre and post operations for easy setup).
 
+**Note:** If you are going to use the PersistenceAPI on a Network with an ObservableSensor, you must use a PublisherSupplier when setting up your sensor (more info [here](https://github.com/numenta/htm.java/wiki/Sensors#observablesensor-with-persistenceapi)).
+
 ***
 
 ### Usage
