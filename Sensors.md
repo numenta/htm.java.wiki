@@ -70,6 +70,7 @@ manual.onNext("7/2/10 1:00,34.0");
 manual.onNext("7/2/10 2:00,40.4");
 manual.onNext("7/2/10 3:00,123.4");
 ```
+**See [here](https://github.com/numenta/htm.java/blob/master/src/test/java/org/numenta/nupic/network/PersistenceAPITest.java#L1743) for another example using PublisherSuppliers.**
 
 ***
 #### Method References...
