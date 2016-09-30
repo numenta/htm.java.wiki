@@ -105,7 +105,7 @@ Sensor.create(URISensor::create, SensorParams.create(
                 Keys::uri, "", "http://www.metaware.us/nupic/rec-center-hourly.csv"))
 
 
-Publisher manual = Publisher.builder()
+PublisherSupplier manual = PublisherSupplier.builder()
     .addHeader("timestamp,consumption")
     .addHeader("datetime,float")
     .addHeader("T,B") //see SensorFlags.java for more info
@@ -129,7 +129,7 @@ Sensor.create(ObservableSensor::create, SensorParams.create(
 5. Network.start() should always be called. **(Except when feeding data directly into the Network via Network.compute() or Layer.compute())**. Other than that, when using a FileSensor or URLSensor - but also when using an ObservableSensor and manually entering data because data must be submitted on a different thread then the thread on which the layer is running. The only time Network.start() does not need to be used is when directly entering data into the bottom layer of a Network via the Layer.compute() method.
 (see Layer.testBasicSetup_SpatialPooler_MANUAL_MODE() as an example of direct Layer input)
 
-6. When using an _**ObservableSensor**_, a _**Publisher**_ should be used to programmatically enter the header and to setup the sensor. See [LayerTest.testLayerWithObservableInput()](https://github.com/numenta/htm.java/blob/master/src/test/java/org/numenta/nupic/network/LayerTest.java#L273) for an example of how this is accomplished.
+6. When using an _**ObservableSensor**_, a _**PublisherSupplier**_ should be used to programmatically enter the header and to setup the sensor. See [LayerTest.testLayerWithObservableInput()](https://github.com/numenta/htm.java/blob/master/src/test/java/org/numenta/nupic/network/LayerTest.java#L319) for an example of how this is accomplished. **EDIT:** A _**PublisherSupplier**_ is the "new" way to add a Publisher to the network. [See this example](https://github.com/numenta/htm.java/blob/master/src/test/java/org/numenta/nupic/network/LayerTest.java#L320)
 
 7. The _**LayerTest**_ class also shows how to "warm up" the SpatialPooler before forwarding data to a TemporalMemory within a given Layer. This simply means that you can specify the number of cycles to send the data through the SpatialPooler (skipping the rest of the Layer input chain), before allowing the data to be forwarded through to the rest of the Layer. This is a cool feature that optimizes initialization and learning of a Layer such that the TemporalMemory and SpatialPooler aren't learning at the same time (which can lead to sub-optimal performance).
 
