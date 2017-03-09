@@ -8,7 +8,7 @@ The official wiki for the **Java&trade;** language port of the [_**Numenta Platf
 
 For general information about **NuPIC**, **Numenta**, and the **Cortical Learning Algorithm**, please go to <http://numenta.org>.
 
-[Browse Java Docs](http://numenta.org/docs/htm.java)
+[Browse Java Docs](http://numenta.github.io/htm.java/)
 
 **For Eclipse development environment setup tips:** [click here](https://github.com/numenta/htm.java/wiki/Eclipse-Setup-Tips)
 
