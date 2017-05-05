@@ -22,7 +22,7 @@ Sensor.create(URISensor::create, SensorParams.create(
 
 // --- Manual / Programmatic
 // NOTE: This must be done differently when using the PersistenceAPI - see below
-Publisher manual = Publisher.builder()
+PublisherSupplier manual = PublisherSupplier.builder()
     .addHeader("timestamp,consumption")
     .addHeader("datetime,float")
     .addHeader("T,B") //see SensorFlags.java for more info
