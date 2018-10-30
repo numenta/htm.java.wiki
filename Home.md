@@ -1,6 +1,6 @@
 # HTM.java Wiki
 
-###Welcome to the HTM.java wiki! 
+### Welcome to the HTM.java wiki! 
 
 ##### 06/06/2015 - (Newly updated entire wiki for arrival of new [Network API])(http://numenta.org/blog/2015/06/08/htm-java-receives-new-network-api.html)
 
